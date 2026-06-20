@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lokalshare</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section id="home-view" class="home-view" aria-labelledby="home-title">
+      <div class="home-copy">
+        <div class="topline">
+          <a class="brand-mark" href="/">Lokalshare</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to light mode"></button>
+        </div>
+        <p class="eyebrow">Nearby transfer workspace</p>
+        <h1 id="home-title">Find a device, then send.</h1>
+        <p class="lede">Open Lokalshare on another device on this network. Nearby devices appear automatically, and invite codes stay as the fallback.</p>
+      </div>
+
+      <div class="home-panel">
+        <section class="nearby-panel" aria-label="Nearby devices">
+          <div class="queue-header nearby-header">
+            <div>
+              <p class="label">Nearby devices</p>
+              <h2>Available now</h2>
+            </div>
+            <span id="nearby-status">Searching</span>
+          </div>
+          <ul id="nearby-list" class="nearby-list"></ul>
+        </section>
+
+        <button id="create-room-button" class="primary-action" type="button">
+          Create room instead
+        </button>
+
+        <form id="join-room-form" class="join-form">
+          <label for="join-room-input">Invite code</label>
+          <div class="join-row">
+            <input id="join-room-input" autocomplete="off" spellcheck="false" aria-label="Invite code">
+            <button type="submit">Join</button>
+          </div>
+          <p id="join-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="unavailable-view" class="unavailable-view" hidden aria-labelledby="unavailable-title">
+      <div class="topline">
+        <a class="brand-mark" href="/">Lokalshare</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode"></button>
+      </div>
+      <div class="notice-panel">
+        <p class="eyebrow">Room unavailable</p>
+        <h1 id="unavailable-title">This room is no longer active.</h1>
+        <p class="lede">Rooms only live in memory while the server is running. Create a new room and share that fresh link.</p>
+        <button id="new-room-button" class="primary-action" type="button">Create new room</button>
+      </div>
+    </section>
+
+    <section id="room-view" class="room-view" hidden aria-labelledby="room-title">
+      <header class="room-header">
+        <a class="brand-mark" href="/">Lokalshare</a>
+        <div class="room-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to light mode"></button>
+          <div class="connection-pill" id="connection-status" aria-live="polite">Connecting</div>
+        </div>
+      </header>
+
+      <div class="room-layout">
+        <section class="room-card room-overview" aria-label="Room details">
+          <div>
+            <p class="label">Room</p>
+            <h1 id="room-title">Room</h1>
+          </div>
+          <button id="copy-link-button" class="secondary-action" type="button">Copy link</button>
+          <dl class="room-stats">
+            <div>
+              <dt>Peers</dt>
+              <dd id="peer-count">0</dd>
+            </div>
+            <div>
+              <dt>Queued</dt>
+              <dd id="queued-count">0</dd>
+            </div>
+          </dl>
+          <div id="room-code" class="room-code">...</div>
+        </section>
+
+        <section class="peer-card peer-map-card" aria-label="Connected peers">
+          <div class="queue-header">
+            <h2>Devices</h2>
+            <span id="peer-state-label">None</span>
+          </div>
+          <ul id="peer-list" class="peer-list peer-map"></ul>
+        </section>
+
+        <section class="transfer-panel" aria-label="Transfer queue">
+          <div class="transfer-grid">
+            <div>
+              <div id="drop-zone" class="drop-zone" tabindex="0">
+                <input id="file-input" class="file-input" type="file" multiple hidden>
+                <div class="drop-zone-copy">
+                  <p class="drop-title">Drop files</p>
+                  <p class="drop-subtitle">or choose from device</p>
+                </div>
+                <button id="choose-files-button" class="ghost-button" type="button">Choose files</button>
+              </div>
+
+              <div class="queue-header">
+                <h2>Queue</h2>
+                <button id="clear-queue-button" class="text-button" type="button">Clear</button>
+              </div>
+              <ul id="file-list" class="file-list"></ul>
+            </div>
+
+            <div class="received-panel">
+              <div class="queue-header">
+                <h2>Received</h2>
+                <span id="received-state-label">0 files</span>
+              </div>
+              <ul id="received-list" class="file-list"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

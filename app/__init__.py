@@ -1,0 +1,1 @@
+"""Lokalshare application package."""
